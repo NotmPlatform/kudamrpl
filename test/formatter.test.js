@@ -31,7 +31,7 @@ test("many events are grouped into one photo caption without a continuation", ()
   }));
   const theatre = {
     source: "quicktickets", type: "Театр", title: "Летняя симфония", age: "12+", date: "2026-08-30", time: "17:00",
-    venue: "Мариупольский русский драматический театр", address: "пр-т Металлургов, 52", description: "",
+    venue: "Мариупольский русский драматический театр", address: "пл. Театральная, 1", description: "",
     url: "https://quicktickets.ru/mariupol-dramaticheskiy-teatr/s292", emoji: "🎼"
   };
   const result = formatTelegramPost([...cinema, theatre], { start: "2026-08-24", end: "2026-08-30" }, 1000);
@@ -45,6 +45,9 @@ test("many events are grouped into one photo caption without a continuation", ()
   assert.ok(plain.indexOf("Малыш (Акция Ночь Кино 2026)") < plain.indexOf("📍 «Савона»:"));
   assert.ok(plain.indexOf("📍 «Савона»:") < plain.indexOf("Воскресенье · 30 августа"));
   assert.ok(plain.indexOf("Летняя симфония") < plain.indexOf("📍 Драмтеатр:"));
+  assert.ok(plain.includes("📍 Драмтеатр: пл. Театральная, 1 · 📞 +7-949-629-91-79"));
+  const single = formatTelegramPost([theatre], { start: "2026-08-24", end: "2026-08-30" });
+  assert.ok(single.caption.includes("пл. Театральная, 1"));
 });
 
 test("inner quotation marks in a movie title are preserved", () => {
