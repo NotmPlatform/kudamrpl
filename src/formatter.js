@@ -170,7 +170,7 @@ function groupedDayBlock(dayEvents, veryCompact, detailsAfterSource = new Set())
     lines.push(...sourceEvents.map((event) => compactLine(event, veryCompact)));
     if (!veryCompact && detailsAfterSource.has(source)) {
       if (source === "savona") lines.push("📍 «Савона»: пр-т Строителей, 134 · 📞 +7-949-499-97-48");
-      if (source === "quicktickets") lines.push("📍 Драмтеатр: пр-т Металлургов, 52 · 📞 +7-949-629-91-79");
+      if (source === "quicktickets") lines.push(`📍 Драмтеатр: ${escapeHtml(sourceEvents.at(-1).address)} · 📞 +7-949-629-91-79`);
     }
   }
   return lines.join("\n");

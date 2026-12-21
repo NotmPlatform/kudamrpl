@@ -88,7 +88,7 @@ export async function scrapeQuickTickets(context, range, timeout) {
         date: parsed?.date || null,
         time: parsed?.time || "",
         venue: "Мариупольский русский драматический театр",
-        address: "пр-т Металлургов, 52",
+        address: "пл. Театральная, 1",
         price: "билеты — на сайте/в кассе",
         description: clean(card.description),
         url: session.url || card.eventUrl,
